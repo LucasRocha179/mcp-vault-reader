@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.mcp-vault-reader/
+.env
+.env.*
+!.env.example
+.mcp/
+!assets/

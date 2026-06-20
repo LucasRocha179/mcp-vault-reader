@@ -1,0 +1,14 @@
+# Cursor rules for mcp-vault-reader
+
+Please refer to the official Agent Guidelines in `.agents/AGENTS.md` for complete rules.
+
+## Quick Style Guide
+1. **Strict TypeScript:** No implicit `any`. Use Type Guards to validate untyped/unknown outputs.
+2. **Atomic Index Swapping:** Reindex in memory to a temporary variable and assign it to the active map at the very end to prevent serving incomplete states during syncs.
+3. **No Terminal Prompts in Git:** Set `process.env.GIT_TERMINAL_PROMPT = '0'` for all git commands to prevent silent process hanging.
+4. **Wikilink Proximity Resolution:** Prioritize folder proximity when resolving wikilinks with duplicate note titles.
+5. **No `console.log` on Stdio:** Use the `logMessage()` helper from `src/logging.ts` for safe logging without breaking MCP stdio transport.
+6. **Explicit Errors:** Always use factories from `src/error-handler.ts`.
+7. **Semantic Naming:** Avoid generic names like `data`, `tmp`, `res`. Use descriptive names like `vaultConfig`, `notePath`.
+
+Always run `npm run build` and `npx eslint src` to validate your changes before completing a task.

@@ -1,0 +1,76 @@
+{
+  "name": "mcp-vault-reader",
+  "version": "0.1.0",
+  "description": "MCP server for Markdown/Zettelkasten vaults (Obsidian-compatible) — search, wikilinks, backlinks, and persistent AI memory",
+  "license": "MIT",
+  "author": "Lucas Rocha <applrsistemas@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LucasRocha179/mcp-vault-reader.git"
+  },
+  "homepage": "https://github.com/LucasRocha179/mcp-vault-reader#readme",
+  "bugs": {
+    "url": "https://github.com/LucasRocha179/mcp-vault-reader/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vault",
+    "markdown",
+    "obsidian-compatible",
+    "zettelkasten",
+    "pkm",
+    "knowledge-management",
+    "llm",
+    "cursor",
+    "claude",
+    "ai-tools",
+    "backlinks",
+    "full-text-search",
+    "mcp-server"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "bin": {
+    "mcp-vault-reader": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc && shx chmod +x dist/*.js",
+    "watch": "tsc --watch",
+    "test": "tsx __tests__/run-all.ts",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/cli.js",
+    "prepublishOnly": "npm run build && npm test",
+    "postversion": "TAG=$(node scripts/update-version.js | tail -1) && git add src/version.ts && git commit --amend --no-edit && git tag -f $TAG"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "minisearch": "^7.1.1",
+    "simple-git": "^3.27.0",
+    "gray-matter": "^4.0.3",
+    "commander": "^12.1.0",
+    "fast-glob": "^3.3.3",
+    "express": "^5.0.1",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^7.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "@types/node": "22.19.21",
+    "@types/express": "^5.0.6",
+    "@types/cors": "^2.8.19",
+    "tsx": "4.22.4",
+    "shx": "^0.4.0",
+    "eslint": "10.5.0",
+    "@typescript-eslint/eslint-plugin": "8.61.1",
+    "@typescript-eslint/parser": "8.61.1"
+  }
+}
